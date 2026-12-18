@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – Laminazione ciglia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ivory:#F6F0E6;--sand:#ECE2D2;--card:#FBF8F2;--ink:#1F1A16;--body:#4A4038;--gold:#9A7440;--gold-dk:#7C5C2E;--line:#D8C8AE;--ok:#2F6B3F;--okbg:#E4EFE3;--no:#9B2C2C;--nobg:#F6E2DF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold-dk);margin:0 0 10px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+h1{font-size:44px}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:30px;margin-bottom:20px}
+p{line-height:1.55;color:var(--body);font-size:17px;margin:0 0 14px}
+.panel{background:var(--card);border-top:3px solid var(--gold);padding:28px 24px;margin-top:24px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--ivory);border:0;padding:14px 26px;font-weight:700;font-size:16px;letter-spacing:.04em;border-radius:2px}
+.btn:hover{background:#3A322B}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--body);margin-bottom:10px}
+.bar{height:4px;background:var(--line);margin-bottom:24px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.opts{display:flex;flex-direction:column;gap:10px;margin:8px 0 18px}
+.opt{text-align:left;background:var(--ivory);border:1.5px solid var(--line);padding:14px 16px;font-size:17px;color:var(--ink);line-height:1.4;display:flex;gap:12px;align-items:flex-start;border-radius:2px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt .k{font-weight:700;color:var(--gold-dk);min-width:18px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{padding:14px 16px;border-left:4px solid;margin-bottom:18px}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--no);background:var(--nobg)}
+.fb b{display:block;margin-bottom:4px}
+.fb p{margin:0;font-size:16px;color:var(--ink)}
+.score{font-family:'Cormorant Garamond',Georgia,serif;font-size:84px;color:var(--gold);line-height:1;margin:8px 0}
+.review{margin-top:20px;border-top:1px solid var(--line)}
+.rv{padding:16px 0;border-bottom:1px solid var(--line)}
+.rv .q{font-weight:700;margin-bottom:6px;color:var(--ink)}
+.rv p{font-size:15px;margin:0 0 4px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--no)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+label.nm{display:block;font-size:14px;font-weight:600;margin:6px 0}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);background:var(--ivory);border-radius:2px;margin-bottom:18px}
+.foot{margin-top:36px;font-size:13px;color:var(--body);text-align:center}
+@media print{.btn,.row{display:none}.panel{border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const Q=[
+{q:"Che cosa fa la laminazione ciglia?",o:["Modifica temporaneamente forma e direzione delle ciglia naturali","Aggiunge ciglia dove sono rade","Sostituisce in modo permanente le extension","Stimola la crescita di ciglia nuove"],a:0,e:"La laminazione lavora solo sulle ciglia naturali presenti e ne modifica temporaneamente forma e direzione: non aggiunge ciglia e non sostituisce le extension."},
+{q:"Su quale parte della ciglia agisce il trattamento?",o:["Sul fusto","Sul follicolo","Sulla radice all’interno della cute","Sulla mucosa dell’occhio"],a:0,e:"Il trattamento interessa il fusto, la parte che emerge dalla cute. Non va applicato sulla cute né dentro l’occhio."},
+{q:"Di quale proteina è composta principalmente la ciglia?",o:["Cheratina","Collagene","Elastina","Melanina"],a:0,e:"La ciglia è un pelo fatto soprattutto di cheratina, una proteina fibrosa."},
+{q:"Quale strato del fusto è la principale sede della cheratina?",o:["La corteccia","La cuticola","Il midollo","Il follicolo"],a:0,e:"La corteccia è la parte principale del fusto, importante per forma e resistenza. La cuticola è lo strato esterno protettivo."},
+{q:"Cosa vale per il midollo delle ciglia?",o:["Può essere poco sviluppato, discontinuo o assente","È sempre lo strato più spesso","È lo strato esterno protettivo","È la sede di crescita della ciglia"],a:0,e:"Nelle ciglia il midollo può essere poco sviluppato, discontinuo o del tutto assente."},
+{q:"Che cos’è il legame S–S?",o:["Un ponte disolfuro tra due atomi di zolfo della cisteina","Un legame tra due molecole d’acqua","Un gruppo tiolico libero","Un legame tra cheratina e pigmento"],a:0,e:"S–S è il ponte disolfuro: collega atomi di zolfo di residui di cisteina e stabilizza la struttura della fibra."},
+{q:"Cosa succede durante la fase di riduzione?",o:["Una parte dei legami S–S diventa gruppi tiolici –SH","Tutti i legami della ciglia vengono aperti","Si formano nuovi ponti disolfuro","La ciglia viene colorata"],a:0,e:"Il riducente agisce su una parte dei legami disolfuro trasformandoli in gruppi tiolici (–SH). Non tutti: il processo va controllato."},
+{q:"A cosa serve il prodotto fissativo/neutralizzante?",o:["Favorisce la riossidazione e la riformazione dei legami nella nuova forma","Ammorbidisce ancora di più la ciglia","Toglie i residui di colla","Nutre il follicolo"],a:0,e:"Dopo la modellatura sul supporto, il fissativo favorisce la riossidazione e stabilizza il risultato."},
+{q:"La cisteamina è sempre più delicata del tioglicolato?",o:["No: contano formulazione, pH, concentrazione, tempo e condizioni del pelo","Sì, è priva di rischi","Sì, se usata su ciglia corte","No, è sempre più aggressiva"],a:0,e:"La cisteamina non va considerata automaticamente più delicata o priva di rischi: dipende da formulazione e protocollo."},
+{q:"“Acido tioglicolico” e “tioglicolato di ammonio” sono:",o:["Correlati, ma non la stessa denominazione chimica","Esattamente la stessa sostanza","Due prodotti senza alcuna relazione","Due nomi commerciali dello stesso brand"],a:0,e:"Il tioglicolato di ammonio è un sale dell’acido tioglicolico: sono correlati ma diversi. Leggi sempre l’INCI del prodotto."},
+{q:"Cosa indica l’espressione “Korean lash lift”?",o:["Approcci e protocolli ispirati a tecniche diffuse in Corea, non una formula unica","Un metodo standardizzato con un unico inventore","Una formula chimica brevettata","Un trattamento che usa solo cisteamina"],a:0,e:"Non identifica una formula unica, un metodo standard o un inventore riconosciuto: le differenze riguardano supporti, direzione, prodotti e sequenza."},
+{q:"Quale sequenza prevedono alcuni protocolli Korean-style?",o:["Prima fase su supporto più piatto, poi trasferimento su un supporto finale","Due applicazioni di riducente senza supporto","Laminazione seguita da extension","Nessun supporto, solo spazzolino"],a:0,e:"Alcuni protocolli puntano a un sollevamento preciso dalla radice con un primo supporto più piatto e uno finale. Non tutti i corsi o brand lo fanno."},
+{q:"Cosa può causare uno shield troppo piccolo o una tensione eccessiva?",o:["Una curvatura troppo stretta o un risultato disordinato","Una curvatura più naturale","Una durata maggiore del risultato","Nessuna differenza"],a:0,e:"Lo shield influenza la geometria del risultato: troppo piccolo o con troppa tensione dà curvature strette e disordinate."},
+{q:"Come devono stare le ciglia sul supporto?",o:["Separate, parallele e ben distese, senza incroci né sovrapposizioni","Raggruppate a ciuffi per un effetto più pieno","Incrociate per maggiore tenuta","Tese al massimo verso l’alto"],a:0,e:"È la regola tecnica: ciglia separate, parallele e distese, senza incroci, sovrapposizioni o tensioni inutili."},
+{q:"Qual è l’ordine corretto della sequenza generale?",o:["Analisi → Preparazione → Riducente → Modellatura → Fissaggio → Finitura","Preparazione → Riducente → Analisi → Fissaggio → Modellatura → Finitura","Modellatura → Riducente → Fissaggio → Analisi → Preparazione → Finitura","Analisi → Riducente → Fissaggio → Modellatura → Preparazione → Finitura"],a:0,e:"Prima si analizza e si prepara, poi riducente, modellatura sul supporto, fissaggio e finitura con le istruzioni post-trattamento."},
+{q:"Cosa comprende la fase di preparazione?",o:["Igiene, detersione compatibile e isolamento delle ciglia inferiori","Applicazione del fissativo","Scelta del colore delle ciglia","Spiegazione della cura a casa"],a:0,e:"La preparazione è igiene, detersione compatibile e isolamento delle ciglia inferiori."},
+{q:"Una cliente arriva con gli occhi irritati e arrossati. Cosa fai?",o:["Non lavori e rimandi il trattamento","Riduci i tempi di posa e procedi","Usi un prodotto più delicato e procedi","Lavori solo su un occhio"],a:0,e:"Non si lavora su occhi irritati, infiammati o con infezioni in corso. Nel dubbio si rimanda e si invita a chiedere un parere sanitario."},
+{q:"Quali tempi di posa vanno usati?",o:["Quelli indicati dal produttore del sistema che stai usando","Tempi standard uguali per tutti i brand","Quelli usati dalla collega con un altro prodotto","Tempi più lunghi per un effetto più marcato"],a:0,e:"Ogni formula ha il proprio protocollo: non si copiano tempi da altri brand e non si improvvisano miscele o combinazioni."},
+{q:"In caso di contatto accidentale del prodotto con l’occhio:",o:["Segui subito le istruzioni di sicurezza del prodotto e le indicazioni di emergenza","Finisci il trattamento e poi controlli","Applichi il fissativo per neutralizzare","Aspetti che il fastidio passi da solo"],a:0,e:"In caso di contatto accidentale si seguono immediatamente le istruzioni di sicurezza del prodotto e le indicazioni di emergenza."},
+{q:"Da cosa si riconosce un risultato ben eseguito?",o:["Separazione, uniformità e integrità del pelo","Solo dalla curvatura più marcata possibile","Dal numero di minuti di posa","Dal colore delle ciglia"],a:0,e:"Un effetto molto incurvato non è per forza un buon risultato: contano separazione, uniformità e integrità del pelo."}
+];
+const L="ABCD";let st,app=document.getElementById('app');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function start(){app.innerHTML=`
+<p class="eyebrow">Maison Lash – DM · Formazione</p>
+<h1>Laminazione <em>ciglia</em></h1>
+<div class="panel">
+<h2>Quiz di verifica</h2>
+<p>${Q.length} domande sulla dispensa: struttura della ciglia, chimica, approccio classico e Korean-style, tecnica e sicurezza.</p>
+<p>Per ogni domanda c’è una sola risposta giusta. Dopo ogni risposta vedi la spiegazione; alla fine il punteggio e il riepilogo.</p>
+<label class="nm" for="nm">Il tuo nome (facoltativo)</label>
+<input type="text" id="nm" placeholder="Nome e cognome" autocomplete="name">
+<button class="btn" id="go">Inizia il quiz</button>
+</div>
+<p class="foot">Trainer: Martina D’Onofrio</p>`;
+document.getElementById('go').onclick=()=>{
+st={name:document.getElementById('nm').value.trim(),order:shuffle(Q.map((_,i)=>i)),i:0,ans:[]};
+st.opts=st.order.map(qi=>shuffle(Q[qi].o.map((t,k)=>({t,ok:k===Q[qi].a}))));
+show()}}
+function show(){const n=st.order.length,qi=st.order[st.i],q=Q[qi],op=st.opts[st.i];
+app.innerHTML=`
+<p class="eyebrow">Quiz · Laminazione ciglia</p>
+<div class="panel">
+<div class="meta"><span>Domanda ${st.i+1} di ${n}</span><span>Corrette: ${st.ans.filter(x=>x.ok).length}</span></div>
+<div class="bar"><i style="width:${st.i/n*100}%"></i></div>
+<h2>${esc(q.q)}</h2>
+<div class="opts">${op.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${L[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+<div id="fb"></div>
+<button class="btn" id="nx" disabled>${st.i+1<n?'Avanti':'Vedi il risultato'}</button>
+</div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+document.getElementById('nx').onclick=()=>{st.i++;st.i<n?show():end()};
+window.scrollTo(0,0)}
+function pick(k){const qi=st.order[st.i],op=st.opts[st.i],ok=op[k].ok;
+st.ans.push({qi,ok,chosen:op[k].t});
+app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(op[j].ok)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Esatto.':'Non è questa.'}</b><p>${esc(Q[qi].e)}</p></div>`;
+document.getElementById('nx').disabled=false}
+function end(){const n=st.ans.length,c=st.ans.filter(x=>x.ok).length,pct=Math.round(c/n*100);
+const msg=pct>=90?'Ottima preparazione.':pct>=70?'Buona base: ripassa le domande sbagliate.':'Rileggi la dispensa e riprova.';
+app.innerHTML=`
+<p class="eyebrow">Quiz · Laminazione ciglia</p>
+<div class="panel">
+<h2>${st.name?esc(st.name)+', ecco':'Ecco'} il tuo risultato</h2>
+<div class="score">${c}/${n}</div>
+<p><b>${pct}%</b> · ${msg}</p>
+<div class="row"><button class="btn" id="again">Rifai il quiz</button><button class="btn ghost" id="pr">Stampa o salva in PDF</button></div>
+<div class="review">${st.ans.map((a,i)=>`<div class="rv"><div class="tag ${a.ok?'ok':'no'}">${i+1} · ${a.ok?'Corretta':'Sbagliata'}</div><div class="q">${esc(Q[a.qi].q)}</div>${a.ok?'':`<p>Hai risposto: ${esc(a.chosen)}</p>`}<p>Giusta: <b>${esc(Q[a.qi].o[Q[a.qi].a])}</b></p></div>`).join('')}</div>
+</div>
+<p class="foot">Maison Lash – DM · Trainer Martina D’Onofrio</p>`;
+document.getElementById('again').onclick=start;
+document.getElementById('pr').onclick=()=>window.print();
+window.scrollTo(0,0)}
+start();
+</script>
+</body>
+</html>
